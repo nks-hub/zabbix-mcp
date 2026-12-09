@@ -173,6 +173,12 @@ The server normalizes it to the API endpoint.
 2. inspect `value_type`
 3. `zabbix_get_item_history`
 
+## Glama listing
+
+[nks-hub/zabbix-mcp on Glama](https://glama.ai/mcp/servers/nks-hub/zabbix-mcp) lists the server's tools and shows its quality score, so you can check what it offers before installing it.
+
+[![nks-hub/zabbix-mcp MCP server](https://glama.ai/mcp/servers/nks-hub/zabbix-mcp/badges/score.svg)](https://glama.ai/mcp/servers/nks-hub/zabbix-mcp)
+
 ## Links
 
 - [Zabbix](https://www.zabbix.com/)
@@ -231,6 +237,7 @@ Contributions are welcome! For larger changes, open an issue first.
 
 - 📧 **Email:** dev@nks-hub.cz
 - 🐛 **Bug reports:** [GitHub Issues](https://github.com/nks-hub/zabbix-mcp/issues)
+- ⭐ **Stars:** if you use Zabbix MCP, a star on GitHub helps other people find it.
 - 📖 **MCP Protocol:** [modelcontextprotocol.io](https://modelcontextprotocol.io/)
 
 ## License
