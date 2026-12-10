@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nks-hub/zabbix-mcp",
+  "description": "Read Zabbix hosts, problems, triggers, events and item history, and acknowledge events.",
+  "repository": {
+    "url": "https://github.com/nks-hub/zabbix-mcp",
+    "source": "github"
+  },
+  "version": "0.4.4",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@nks-hub/zabbix-mcp",
+      "version": "0.4.4",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ZABBIX_URL",
+          "description": "Zabbix frontend URL or its api_jsonrpc.php endpoint",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "ZABBIX_API_TOKEN",
+          "description": "Zabbix API token. Required unless ZABBIX_USERNAME and ZABBIX_PASSWORD are set.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "ZABBIX_USERNAME",
+          "description": "Zabbix user for password login, used when ZABBIX_API_TOKEN is not set",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "ZABBIX_PASSWORD",
+          "description": "Password for ZABBIX_USERNAME, used when ZABBIX_API_TOKEN is not set",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
