@@ -246,6 +246,8 @@ Contributions are welcome! For larger changes, open an issue first.
 - ⭐ **Stars:** if you use Zabbix MCP, a star on GitHub helps other people find it.
 - 📖 **MCP Protocol:** [modelcontextprotocol.io](https://modelcontextprotocol.io/)
 
+[![GitHub stars](https://img.shields.io/github/stars/nks-hub/zabbix-mcp?style=social)](https://github.com/nks-hub/zabbix-mcp/stargazers)
+
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
