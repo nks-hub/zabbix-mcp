@@ -22,7 +22,7 @@
     "start": "node build/index.js",
     "start:http": "cross-env MCP_TRANSPORT=http node build/index.js",
     "check": "npm run build",
-    "test": "node test-normalize-url.mjs"
+    "test": "node test-normalize-url.mjs && node --test test-http.mjs"
   },
   "keywords": [
     "mcp",

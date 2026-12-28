@@ -122,6 +122,23 @@ Both require `ZABBIX_URL` pointing at your Zabbix instance.
 
 The server normalizes it to the API endpoint.
 
+## HTTP mode
+
+The server talks over stdio unless `MCP_TRANSPORT=http` is set. In HTTP mode every caller acts with the Zabbix account of the server, so the server listens on `127.0.0.1` and other machines need a token.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `MCP_HTTP_HOST` | `127.0.0.1` | Address to listen on. Any address other than loopback requires `MCP_HTTP_TOKEN` |
+| `MCP_HTTP_PORT` | `3000` | Port |
+| `MCP_HTTP_PATH` | `/mcp` | Endpoint path |
+| `MCP_HTTP_TOKEN` | none | At least 16 characters, for example from `openssl rand -hex 32`. Clients send it as `Authorization: Bearer <token>`. An empty value is a startup error |
+| `MCP_HTTP_ALLOWED_HOSTS` | none | Comma-separated host names accepted in addition to `localhost`. Requires `MCP_HTTP_TOKEN` |
+| `MCP_HTTP_ALLOWED_ORIGINS` | none | Comma-separated `Origin` values to accept. Requests with any other `Origin` get 403 |
+
+Behind a reverse proxy, set `MCP_HTTP_TOKEN` even when the server listens on `127.0.0.1`: the proxy makes remote callers look local.
+
+Up to version 0.4.4 a server opened to other machines with `MCP_HTTP_HOST` and `MCP_HTTP_ALLOWED_HOSTS` asked for no token. Such a deployment has to set `MCP_HTTP_TOKEN` after the update. Stdio needs no change.
+
 ## Tools (11)
 
 ### System
