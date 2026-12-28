@@ -23,9 +23,7 @@ export const ZABBIX_INSTRUCTIONS =
   "Start with zabbix_health, then discover host groups/hosts, then inspect problems/triggers/items. " +
   "Use zabbix_acknowledge_event for operational updates only when you explicitly intend to change production monitoring state.";
 
-export function createZabbixServer(config: ZabbixConfig): McpServer {
-  const client = new ZabbixClient(config);
-
+export function createZabbixServer(config: ZabbixConfig, client = new ZabbixClient(config)): McpServer {
   const server = new McpServer(
     { name: ZABBIX_SERVER_NAME, version: ZABBIX_SERVER_VERSION },
     { instructions: ZABBIX_INSTRUCTIONS }

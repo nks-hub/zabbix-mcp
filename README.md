@@ -130,12 +130,15 @@ The server talks over stdio unless `MCP_TRANSPORT=http` is set. In HTTP mode eve
 |----------|---------|-------------|
 | `MCP_HTTP_HOST` | `127.0.0.1` | Address to listen on. Any address other than loopback requires `MCP_HTTP_TOKEN` |
 | `MCP_HTTP_PORT` | `3000` | Port |
-| `MCP_HTTP_PATH` | `/mcp` | Endpoint path |
+| `MCP_HTTP_PATH` | `/mcp` | Endpoint path, starting with `/`. `/healthz` is taken by the health check |
 | `MCP_HTTP_TOKEN` | none | At least 16 characters, for example from `openssl rand -hex 32`. Clients send it as `Authorization: Bearer <token>`. An empty value is a startup error |
 | `MCP_HTTP_ALLOWED_HOSTS` | none | Comma-separated host names accepted in addition to `localhost`. Requires `MCP_HTTP_TOKEN` |
-| `MCP_HTTP_ALLOWED_ORIGINS` | none | Comma-separated `Origin` values to accept. Requests with any other `Origin` get 403 |
+| `MCP_HTTP_ALLOWED_ORIGINS` | none | Comma-separated `Origin` values to accept, including those of browser extensions (`chrome-extension://<id>`). Requests with any other `Origin` get 403. A public `http(s)` origin requires `MCP_HTTP_TOKEN` |
+| `MCP_STATELESS` | none | `1` serves every request on its own, without session IDs |
 
-Behind a reverse proxy, set `MCP_HTTP_TOKEN` even when the server listens on `127.0.0.1`: the proxy makes remote callers look local.
+A process keeps up to 100 MCP sessions. One more closes the least recently used session, and its client has to initialize again.
+
+Behind a reverse proxy, set `MCP_HTTP_TOKEN` even when the server listens on `127.0.0.1`: the proxy makes remote callers look local. Without a token the server refuses requests that carry `X-Forwarded-For` or `Forwarded`, but it cannot recognise a proxy that adds neither. Add the public name to `MCP_HTTP_ALLOWED_HOSTS` if the proxy passes the original `Host` on. Without a proxy the token travels over plain HTTP.
 
 Up to version 0.4.4 a server opened to other machines with `MCP_HTTP_HOST` and `MCP_HTTP_ALLOWED_HOSTS` asked for no token. Such a deployment has to set `MCP_HTTP_TOKEN` after the update. Stdio needs no change.
 
