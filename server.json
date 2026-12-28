@@ -6,12 +6,12 @@
     "url": "https://github.com/nks-hub/zabbix-mcp",
     "source": "github"
   },
-  "version": "0.4.5",
+  "version": "0.5.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@nks-hub/zabbix-mcp",
-      "version": "0.4.5",
+      "version": "0.5.0",
       "transport": {
         "type": "stdio"
       },
