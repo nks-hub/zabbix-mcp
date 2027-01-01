@@ -22,7 +22,7 @@ description: "MCP server for Zabbix infrastructure monitoring. Provides tools to
 
 **Package**: `@nks-hub/zabbix-mcp` (npm)
 **Repository**: https://github.com/nks-hub/zabbix-mcp
-**Runtime**: Node.js 18+, TypeScript, MCP SDK 1.27+
+**Runtime**: Node.js 18+, TypeScript, MCP SDK 1.32+
 
 ## 2. Configuration
 
@@ -39,7 +39,7 @@ If `ZABBIX_API_TOKEN` is set, it takes priority. Otherwise `ZABBIX_USERNAME` + `
 
 ### Claude Code MCP Configuration
 
-Add to `~/.claude/.mcp.json` or project `.claude/settings.json`:
+Add to `.mcp.json` in the project root, or use `claude mcp add --scope user` for all projects:
 
 ```json
 {

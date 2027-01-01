@@ -4,7 +4,7 @@
 [![npm version](https://img.shields.io/npm/v/@nks-hub/zabbix-mcp.svg)](https://www.npmjs.com/package/@nks-hub/zabbix-mcp)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933.svg)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7+-3178c6.svg)](https://www.typescriptlang.org/)
-[![MCP SDK](https://img.shields.io/badge/MCP_SDK-1.30+-8b5cf6.svg)](https://modelcontextprotocol.io/)
+[![MCP SDK](https://img.shields.io/badge/MCP_SDK-1.32+-8b5cf6.svg)](https://modelcontextprotocol.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > MCP server for Zabbix monitoring: query hosts, problems, triggers, events, items, and history directly from Claude Code, OpenClaw, or any MCP-compatible client.
@@ -58,7 +58,7 @@ npm install && npm run build
 
 ## Configuration
 
-Add to your `~/.claude/settings.json` or project `.claude/settings.json`:
+For Claude Code, add the JSON to `.mcp.json` in the root of your project, or use the CLI command to have the server in all your projects. Claude Code does not read MCP servers from `settings.json`.
 
 ### API token auth (recommended)
 
@@ -80,7 +80,7 @@ Add to your `~/.claude/settings.json` or project `.claude/settings.json`:
 ### CLI shorthand
 
 ```bash
-claude mcp add zabbix -e ZABBIX_URL=https://monitor.example.com -e ZABBIX_API_TOKEN=your-token -- npx -y @nks-hub/zabbix-mcp
+claude mcp add --scope user zabbix -e ZABBIX_URL=https://monitor.example.com -e ZABBIX_API_TOKEN=your-token -- npx -y @nks-hub/zabbix-mcp
 ```
 
 ### Username + password auth
@@ -124,7 +124,7 @@ The server normalizes it to the API endpoint.
 
 ## HTTP mode
 
-The server talks over stdio unless `MCP_TRANSPORT=http` is set. In HTTP mode every caller acts with the Zabbix account of the server, so the server listens on `127.0.0.1` and other machines need a token.
+The server talks over stdio unless `MCP_TRANSPORT=http` is set. In HTTP mode every caller acts with the Zabbix account of the server, so the server listens on `127.0.0.1` and other machines need a token. It needs Node.js 20 or newer.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
